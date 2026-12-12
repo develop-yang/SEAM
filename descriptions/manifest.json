@@ -1,0 +1,315 @@
+{
+  "scope": "Claude descriptions for the final 22 benchmark datasets",
+  "provider": "claude",
+  "provider_source": "Original author filenames. Exact model versions and invocation metadata were not recorded in these JSON mappings.",
+  "datasets": [
+    {
+      "dataset": "Lenses",
+      "path": "Lenses.json",
+      "source_filename": "claude_Lenses.json",
+      "sha256": "b313745fe1363bf5b99b9a398861b8bc68b36b2b9ef9f86b76e6e1696c841b24",
+      "entries": 12,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "CaesarianSection",
+      "path": "CaesarianSection.json",
+      "source_filename": "claude_CaesarianSection.json",
+      "sha256": "35a0b4db18c72e92c1383355a9df338141ed5a755ddb51707dc2c7d132667cf3",
+      "entries": 18,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Zoo",
+      "path": "Zoo.json",
+      "source_filename": "claude_Zoo.json",
+      "sha256": "0e3e96ecf9c7b93145c49a3a0ed0bb9bdfb9c84b7f849fb4ec2ea5cfcd8c94f7",
+      "entries": 36,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "AutismAdolescent",
+      "path": "AutismAdolescent.json",
+      "source_filename": "claude_AutismAdolescent.json",
+      "sha256": "14db8ff1903e3aafe9195ca816ccb7877e16a875a944f2cdded33946db2fcdb2",
+      "entries": 61,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Lymphography",
+      "path": "Lymphography.json",
+      "source_filename": "claude_Lymphography.json",
+      "sha256": "802278936dcc6a3fbe009b43908faa9af5cdc080b6533560b0074403b11a612f",
+      "entries": 59,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "TeachingAssistant",
+      "path": "TeachingAssistant.json",
+      "source_filename": "claude_TeachingAssistant.json",
+      "sha256": "849c65c3dedeeb4af15789f58b58d1c00260d97fc3f31609fd5f65d399b0c67d",
+      "entries": 58,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Amphibians",
+      "path": "Amphibians.json",
+      "source_filename": "claude_Amphibians.json",
+      "sha256": "54d3fc83650b33f6d5c96977c44b7baa9ebc13218604d5272a1f4dc31b63338c",
+      "entries": 88,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Soybean",
+      "path": "Soybean.json",
+      "source_filename": "claude_Soybean.json",
+      "sha256": "a8e51a98e14e3c806c02ab4d046572384263b675644dd03ecfaabf0c73c5239c",
+      "entries": 135,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 1,
+        "DISTINCTION": 3
+      }
+    },
+    {
+      "dataset": "SpectHeart",
+      "path": "SpectHeart.json",
+      "source_filename": "claude_SpectHeart.json",
+      "sha256": "bd9c9d2e11d3c3a185938e2334f9289805057e793a43aebdc9b9d6f10c3ed0a5",
+      "entries": 46,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "BreastCancer",
+      "path": "BreastCancer.json",
+      "source_filename": "claude_BreastCancer.json",
+      "sha256": "1ef9060c3a5e782de88e0dd88f512d73c25c309ea7d45bc2485ce5ac8c4060ad",
+      "entries": 53,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "HeartDisease",
+      "path": "HeartDisease.json",
+      "source_filename": "claude_HeartDisease.json",
+      "sha256": "d4072feed670e95abba038e8ac3b8b22fdc85ca805013c411b83454e76888026",
+      "entries": 41,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "PrimaryTumor",
+      "path": "PrimaryTumor.json",
+      "source_filename": "claude_PrimaryTumor.json",
+      "sha256": "b92b308c180a65b746ad443eed80fbeba0116fdd717a7596a850c65358fee76b",
+      "entries": 42,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Dermatology",
+      "path": "Dermatology.json",
+      "source_filename": "claude_Dermatology.json",
+      "sha256": "ec8123b2b2e305eb05a20daa176c171f8d724350b1351d82119e659c978fab05",
+      "entries": 134,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "ChronicKidneyDisease",
+      "path": "ChronicKidneyDisease.json",
+      "source_filename": "claude_ChronicKidneyDisease.json",
+      "sha256": "815c49ebc10b1346af3c1d442758fd3e5d428bbdd605bfefa74c2493ee14c2f9",
+      "entries": 65,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "CongressionalVoting",
+      "path": "CongressionalVoting.json",
+      "source_filename": "claude_CongressionalVoting.json",
+      "sha256": "a458cc997f5d1f28f13063a6bf55c96ece4c98916b5b2838ac7a58122b4d4f3a",
+      "entries": 48,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "StatlogAustralian",
+      "path": "StatlogAustralian.json",
+      "source_filename": "claude_StatlogAustralian.json",
+      "sha256": "532bde0971c4d17f9d41b776a58aaea2dd31c31b6887841082dfa7bd6244d934",
+      "entries": 57,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Car",
+      "path": "Car.json",
+      "source_filename": "claude_Car.json",
+      "sha256": "23eb128f49217502312b0a3ae16787195527a77142020db247ec99e976d8310f",
+      "entries": 21,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "AuctionVerification",
+      "path": "AuctionVerification.json",
+      "source_filename": "claude_AuctionVerification.json",
+      "sha256": "9f0779c660ef0339d941b6c688077ffc7ebcde79e0a53026793ce209e8a4d457",
+      "entries": 34,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "ObesityLevels",
+      "path": "ObesityLevels.json",
+      "source_filename": "claude_ObesityLevels.json",
+      "sha256": "f5ea100bd20cd2a58f301805379a23e4331eeb108c99e0ed00b33e1f071075d1",
+      "entries": 57,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Splice",
+      "path": "Splice.json",
+      "source_filename": "claude_Splice.json",
+      "sha256": "9c163a704ddb34bb2eef02cf106464f4d2af93b07b22326995b6224ffd140c79",
+      "entries": 27,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Mushroom",
+      "path": "Mushroom.json",
+      "source_filename": "claude_Mushroom.json",
+      "sha256": "9a0c099cafe354cbcbb41277e17f64bbea329038b53d2dd94d3d13e54410da2f",
+      "entries": 126,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    },
+    {
+      "dataset": "Adult",
+      "path": "Adult.json",
+      "source_filename": "claude_Adult.json",
+      "sha256": "d1b5e4d4eb551a32aae0bcda38ead593106c21d5449379bebc6609d282202bee",
+      "entries": 140,
+      "model_version": null,
+      "missing_view_counts": {
+        "CORE": 0,
+        "INDICATOR": 0,
+        "PATTERN": 0,
+        "DISTINCTION": 0
+      }
+    }
+  ]
+}
