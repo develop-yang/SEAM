@@ -1,4 +1,3 @@
-"""Build sample representations from frozen value-level semantic embeddings."""
 from __future__ import annotations
 
 import numpy as np
@@ -22,11 +21,6 @@ def _standardize_view(array: np.ndarray, valid: np.ndarray) -> np.ndarray:
 
 
 def semantic_views(cache: dict) -> tuple[np.ndarray, np.ndarray]:
-    """Return four standardized sample views and their availability masks.
-
-    ``cache['perspective']`` has shape ``(values, 4, dimension)``.
-    ``cache['index_matrix']`` maps each sample/attribute to its value row.
-    """
     value_views = np.asarray(cache["perspective"], dtype=np.float32)
     value_valid = np.asarray(cache["perspective_valid"], dtype=bool)
     index_matrix = np.asarray(cache["index_matrix"], dtype=np.int64)
@@ -50,11 +44,6 @@ def semantic_views(cache: dict) -> tuple[np.ndarray, np.ndarray]:
 
 
 def sample_representation(cache: dict) -> np.ndarray:
-    """Concatenate full-description value embeddings by attribute and normalize.
-
-    The resulting shape is ``(samples, attributes * dimension)``. Dataset-level
-    centering/scaling follows the frozen semantic path used by SEAM.
-    """
     values = np.asarray(cache["full"], dtype=np.float32)
     indices = np.asarray(cache["index_matrix"], dtype=np.int64)
     n_samples, n_attributes = indices.shape

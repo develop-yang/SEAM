@@ -1,10 +1,3 @@
-"""Dense graph construction and spectral readout for SEAM.
-
-The neighborhood agreement, REQ selector, density guard, and spectral routines
-retain the equations and numerical operations of the actual implementation.
-This compact module is the dense reference path for small and medium data.
-It does not include the historical large-data sparse specialization.
-"""
 from __future__ import annotations
 
 import numpy as np
@@ -276,15 +269,6 @@ def statistical_embedding(features):
 
 
 def build_base_affinity(statistical_features, semantic_features, n_clusters):
-    """Return ``(affinity, neighborhood_agreement, threshold, selection_info)``.
-
-    Both inputs are already normalized sample embeddings. Statistical features
-    can be produced by :func:`statistical_embedding`. Semantic features are the
-    frozen sample representation assembled from the value descriptions.
-
-    Eq. (4) boosts semantic affinity on agreed statistical/semantic natural
-    neighborhoods. A zero semantic affinity stays zero under this product.
-    """
     statistical = _check_embedding(statistical_features, "statistical_features")
     semantic = _check_embedding(semantic_features, "semantic_features")
     if len(statistical) != len(semantic):
@@ -299,24 +283,11 @@ def build_base_affinity(statistical_features, semantic_features, n_clusters):
 
 
 def select_threshold(affinity, n_clusters, *, return_info=False):
-    """Select a graph threshold using the original unsupervised REQ rule.
-
-    Set ``return_info=True`` to obtain ``(threshold, diagnostics)``. The
-    diagnostics include the density-guard and explicit fallback status.
-    """
     matrix = _check_affinity(affinity, n_clusters)
     return _select_req_threshold(matrix, int(n_clusters), return_info=return_info)
 
 
 def partition(affinity, n_clusters, threshold=None, seed=42, *, direct_fallback=False):
-    """Cluster an affinity using the original dense spectral implementation.
-
-    A supplied threshold is retained. If omitted, REQ selects a threshold from
-    this matrix. As in the historical dense readout, too few retained edges
-    trigger its continuous-affinity fallback. The separate ``direct_fallback``
-    flag explicitly requests the selector's direct fallback when desired; that
-    flag is not silently inferred for the historical fixed-threshold protocol.
-    """
     matrix = _check_affinity(affinity, n_clusters)
     if threshold is None:
         threshold = _select_req_threshold(matrix, int(n_clusters))

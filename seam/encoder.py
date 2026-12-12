@@ -1,9 +1,3 @@
-"""Encode JSON value descriptions and adapt them with attribute-wise negatives.
-
-The model can be supplied as a local SentenceTransformer directory or a Hugging
-Face model identifier. Raw features and descriptions are encoded in memory;
-no stored embedding files are required.
-"""
 from __future__ import annotations
 
 import math
@@ -38,11 +32,6 @@ def split_perspectives(text: str) -> dict[str, str]:
 
 
 def build_pair_texts(cache: dict, descriptions: dict) -> tuple[list[str], np.ndarray]:
-    """Serialize sections in the same order as the cached value embeddings.
-
-    ``descriptions`` maps each string in ``cache['keys']`` to one tagged text.
-    Missing descriptions or mismatching view masks raise an error.
-    """
     keys = np.asarray(cache["keys"]).tolist()
     valid = np.asarray(cache["perspective_valid"], dtype=bool)
     if valid.shape != (len(keys), 4):
@@ -63,13 +52,6 @@ def build_pair_texts(cache: dict, descriptions: dict) -> tuple[list[str], np.nda
 def load_sentence_encoder(model_path: str | Path = DEFAULT_MODEL,
                           device: str = "cpu", *, revision: str | None = None,
                           local_files_only: bool | None = None):
-    """Load a local encoder or an explicitly named Hugging Face model.
-
-    Existing directories and ``Path`` arguments are treated as local models.
-    A model identifier can download missing files unless ``local_files_only``
-    is true. The default model uses the recorded revision. Local directories
-    ignore the revision argument.
-    """
     path = Path(model_path).expanduser()
     local = path.is_dir()
     looks_local = (isinstance(model_path, Path) or path.is_absolute()
@@ -105,13 +87,6 @@ def build_value_cache(model, features_for_sec, feature_names, descriptions: dict
                       device: str = "cpu", *, batch_size: int = 32,
                       revision: str | None = None,
                       local_files_only: bool | None = None) -> dict:
-    """Encode the used value descriptions and return in-memory feature arrays.
-
-    Feature symbols should already follow the numerical binning used by the
-    description keys. Full-description vectors have shape ``(values, d)``;
-    tagged perspective vectors have shape ``(values, 4, d)``. The sample/value
-    mapping is sorted by ``feature_name_value`` and uses no target labels.
-    """
     features = np.asarray(features_for_sec, dtype=str)
     names = [str(name) for name in feature_names]
     if features.ndim != 2 or not features.shape[0] or not features.shape[1]:
@@ -259,31 +234,6 @@ def train_value_encoder(model, cache: dict, descriptions: dict,
                         epochs: int = 3, *, revision: str | None = None,
                         local_files_only: bool | None = None
                         ) -> tuple[np.ndarray, list[np.ndarray], list[dict]]:
-    """Fit the full value encoder and return per-epoch sample-level outputs.
-
-    Parameters
-    ----------
-    model
-        A local model directory, Hugging Face model identifier, or
-        SentenceTransformer-compatible object. An object is updated in place.
-        A model path or identifier is loaded after seeding.
-    cache
-        Frozen ``keys``, ``index_matrix``, ``perspective``, ``full`` and
-        ``perspective_valid`` arrays. The model's initial value vectors should
-        match ``perspective`` within the original ``1e-5`` tolerance.
-    descriptions
-        Value-key to tagged four-section description mapping.
-    feature_names
-        Optional column names, checked against ``index_matrix``. Value keys
-        themselves determine which descriptions are encoded.
-
-    Returns
-    -------
-    initial_aux, snapshots, trace
-        Auxiliary arrays have shape ``(samples, attributes * dimension)``.
-        The snapshots list contains one array per completed encoder epoch.
-        Training uses no ground-truth labels or provisional assignments.
-    """
     import torch
 
     if isinstance(epochs, bool) or not isinstance(epochs, int) or epochs < 1:

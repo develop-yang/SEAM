@@ -1,4 +1,3 @@
-"""SEAM semantic enrichment and cluster-aware metric learning."""
 from .inputs import SemanticInputs
 from .model import SEAM
 from .anchor import SEAMA

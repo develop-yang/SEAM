@@ -1,4 +1,3 @@
-"""Evaluation helpers, used only after clustering."""
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 from sklearn.metrics import adjusted_rand_score,normalized_mutual_info_score

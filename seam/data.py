@@ -1,4 +1,3 @@
-"""Load the raw Dermatology example using SEAM's original field definitions."""
 from __future__ import annotations
 
 import csv
@@ -24,17 +23,6 @@ DERMATOLOGY_FEATURES = (
 
 
 def load_dermatology(path: str | Path) -> dict:
-    """Read UCI ``dermatology.data`` and prepare description-compatible symbols.
-
-    The original file has 34 feature columns followed by the class label. Rows
-    containing ``?`` are removed. The first 33 features are categorical clinical
-    scores; age is numerical and is represented by the fixed ranges ``0-20``,
-    ``21-40``, ``41-60`` and ``61+`` in the semantic/statistical feature matrix.
-    Neither range definitions nor feature values depend on evaluation labels.
-
-    The returned ``target`` is reserved for scoring after clustering. The raw
-    366-row dataset has 358 complete rows under this preprocessing.
-    """
     path = Path(path).expanduser()
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
         rows = [row for row in csv.reader(stream) if row]
@@ -46,14 +34,9 @@ def load_dermatology(path: str | Path) -> dict:
     if not complete:
         raise ValueError("No complete Dermatology rows remain after missing-value removal")
 
-    # The reference loader infers integer clinical columns and an object age
-    # column because its original file contains missing ages. Preserve those
-    # values explicitly without requiring a dataframe dependency.
     original = np.empty((len(complete), 34), dtype=object)
     original[:, :33] = np.asarray([[int(value) for value in row[:33]] for row in complete])
     original[:, 33] = [row[33] for row in complete]
-    # Keep object strings so assigning a five-character age range cannot be
-    # truncated to the width of the raw one/two-digit feature values.
     features = original.astype(str).astype(object)
     age = np.asarray([float(row[33]) for row in complete])
     features[:, 33] = np.where(

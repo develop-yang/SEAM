@@ -1,10 +1,3 @@
-"""SEAM-A anchor readout for the learned SEAM metric.
-
-The original D-squared selection, anchor-subgraph REQ rule, Gaussian
-sample-to-anchor projection and SVD/KMeans readout are retained. This module
-connects that readout to the full affinity learned by the dense SEAM estimator.
-It does not replace upstream metric learning with an anchor-only computation.
-"""
 from __future__ import annotations
 
 import numbers
@@ -184,18 +177,6 @@ def _validate_inputs(embedding, affinity, n_clusters):
 
 
 class SEAMA(SEAM):
-    """SEAM metric learning with an anchor-based final partition.
-
-    Parameters match :class:`SEAM`, with an additional ``n_anchors`` budget.
-    The default requested budget is 30. An explicit ``'sqrt_n'`` requests
-    ``ceil(sqrt(n_samples))``. The effective count is bounded to
-    ``[n_clusters + 2, n_samples - 1]`` and recorded in ``n_anchors_``.
-
-    ``fit(inputs)`` learns the same dense metric as SEAM before applying the
-    anchor readout. ``fit_from_affinity(embedding, affinity)`` reuses an already
-    learned representation and graph without refitting the encoder or metric.
-    Neither interface accepts ground-truth labels.
-    """
 
     def __init__(self, n_clusters, *, n_anchors=30, random_state=42, steps=30,
                  learning_rate=1e-3, device="cpu"):
@@ -237,7 +218,6 @@ class SEAMA(SEAM):
         return self
 
     def fit(self, inputs):
-        """Fit the dense SEAM metric, then partition through the anchor graph."""
         inputs.validate()
         _resolve_budget(self.n_anchors, len(inputs.semantic), self.n_clusters)
         super().fit(inputs)
@@ -245,16 +225,9 @@ class SEAMA(SEAM):
         return self._apply_anchor_readout(self.embedding_, self.affinity_)
 
     def fit_from_affinity(self, embedding, affinity):
-        """Apply the anchor readout to existing learned arrays; return self.
-
-        The class's ``n_clusters`` and ``random_state`` are retained. Arrays may
-        come from a fitted ``SEAM`` instance. The graph can be dense or CSR, but
-        upstream graph construction and learning are outside this readout.
-        """
         if hasattr(self, "full_labels_"):
             del self.full_labels_
         return self._apply_anchor_readout(embedding, affinity)
 
     def fit_predict_from_affinity(self, embedding, affinity):
-        """Return anchor labels from existing learned arrays without training."""
         return self.fit_from_affinity(embedding, affinity).labels_

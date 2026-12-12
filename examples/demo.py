@@ -1,4 +1,3 @@
-"""Run SEAM on DE raw data and the supplied value descriptions."""
 import argparse
 import gc
 import hashlib
@@ -39,8 +38,6 @@ def main():
     encoder = load_sentence_encoder(args.model_path, device, revision=args.revision)
     cache = build_value_cache(encoder, data['features_for_sec'], data['feature_names'],
                               descriptions, device=device)
-    # Reload after the training seed is set, preserving the original encoder
-    # initialization and dropout sequence. No feature files are read or saved.
     del encoder
     gc.collect()
     if device.startswith('cuda'):
@@ -56,7 +53,6 @@ def main():
     )
     model = SEAM(n_clusters=6, random_state=42, device=device)
     prediction = model.fit_predict(inputs)
-    # Targets remain outside both fitting routines and graph construction.
     scores = clustering_scores(data['target'], prediction)
     print('ARI {ARI:.6f}  NMI {NMI:.6f}  ACC {ACC:.6f}'.format(**scores))
     print(f'Consensus weight {model.consensus_weight_:.6f}  Residual gate {model.gate_:.6f}')

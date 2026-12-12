@@ -1,9 +1,3 @@
-"""Cluster-aware consensus calibration over four semantic views.
-
-Views are the normalized sample-level representations produced by the semantic
-input stage. Provisional labels guide calibration; reference labels are never
-accepted by this module.
-"""
 from __future__ import annotations
 
 import math
@@ -129,14 +123,6 @@ def build_consensus(
     pseudo_labels: np.ndarray,
     tau: float = 0.05,
 ) -> tuple[np.ndarray, dict]:
-    """Return the calibrated dense consensus matrix and compact diagnostics.
-
-    ``views`` has shape ``(n_samples, 4, embedding_dimension)`` and contains the
-    already normalized semantic views. ``valid`` has shape ``(n_samples, 4)``.
-    ``pseudo_labels`` is the provisional clustering partition, not evaluation
-    ground truth. The implementation retains the research precision, fixed-point
-    view weighting, and mean-preserving calibration sequence.
-    """
     views = np.asarray(views, dtype=np.float32)
     valid = np.asarray(valid, dtype=bool)
     labels = np.asarray(pseudo_labels, dtype=np.int64)

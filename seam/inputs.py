@@ -1,17 +1,9 @@
-"""Prepared semantic inputs accepted by SEAM, without evaluation targets."""
 from dataclasses import dataclass
 import numpy as np
 
 
 @dataclass
 class SemanticInputs:
-    """Four semantic views and outputs of value-level encoder adaptation.
-
-    ``semantic`` is the frozen sample embedding, ``encoder_snapshots`` contains
-    the adapted auxiliary sample embeddings at the three training epochs, and
-    ``initial_aux`` is the auxiliary representation before adaptation. Targets
-    used for evaluation are deliberately outside this data structure.
-    """
 
     semantic: np.ndarray
     views: np.ndarray
@@ -26,12 +18,6 @@ class SemanticInputs:
 
     @classmethod
     def from_value_cache(cls,cache,statistical_features,n_clusters,initial_aux,encoder_snapshots,*,random_state=42):
-        """Assemble model inputs from described values and SEC-ready feature symbols.
-
-        ``cache`` contains keys, sample-to-value indices and frozen embeddings.
-        Statistical field bins should match the value descriptions. No targets
-        or ground-truth class identities are used during assembly.
-        """
         from .representation import sample_representation,semantic_views
         from .graph import statistical_embedding,build_base_affinity,partition
         semantic=sample_representation(cache)

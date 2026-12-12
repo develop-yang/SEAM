@@ -1,4 +1,3 @@
-"""Dense SEAM metric learning with cluster-aware consensus and residual gating."""
 import random
 import numpy as np
 import torch
@@ -26,13 +25,6 @@ def _edge_similarities(z):
 
 
 class SEAM:
-    """Cluster prepared semantic representations with the SEAM training rules.
-
-    The value encoder is trained separately with ``train_value_encoder`` or its
-    saved three-epoch outputs can be supplied through ``SemanticInputs``.
-    The estimator learns the consensus coefficient and the residual gate.
-    ``fit`` does not accept ground-truth labels.
-    """
 
     def __init__(self,n_clusters,*,random_state=42,steps=30,learning_rate=1e-3,device='cpu'):
         self.n_clusters=int(n_clusters)
