@@ -22,6 +22,7 @@ def main():
                         help='Model revision, used for a Hugging Face ID')
     parser.add_argument('--device', default='auto', choices=['auto', 'cpu', 'cuda'])
     parser.add_argument('--output', type=Path, help='Save predictions and JSON summaries')
+    parser.add_argument('--seed', type=int, default=42, help='Training and partitioning seed')
     parser.add_argument('--description-file', type=Path,
                         help='Optional DE value-description JSON, e.g. descriptions/Dermatology.json')
     args = parser.parse_args()
@@ -45,13 +46,13 @@ def main():
     print('Training the value encoder for three epochs...', flush=True)
     initial, snapshots, encoder_trace = train_value_encoder(
         args.model_path, cache, descriptions, data['feature_names'],
-        device=device, revision=args.revision,
+        device=device, seed=args.seed, revision=args.revision,
     )
     print('Building the initial partition and learning the SEAM metric...', flush=True)
     inputs = SemanticInputs.from_value_cache(
-        cache, data['features_for_sec'], 6, initial, snapshots, random_state=42,
+        cache, data['features_for_sec'], 6, initial, snapshots, random_state=args.seed,
     )
-    model = SEAM(n_clusters=6, random_state=42, device=device)
+    model = SEAM(n_clusters=6, random_state=args.seed, device=device)
     prediction = model.fit_predict(inputs)
     scores = clustering_scores(data['target'], prediction)
     print('ARI {ARI:.6f}  NMI {NMI:.6f}  ACC {ACC:.6f}'.format(**scores))
@@ -61,7 +62,10 @@ def main():
         np.savetxt(args.output / 'predictions.csv', prediction, fmt='%d',
                    header='cluster', comments='')
         summary = {'dataset': 'Dermatology', 'samples': len(prediction),
-                   'clusters': 6, 'encoder_mode': 'trained from raw data and JSON',
+                   'clusters': 6, 'seed': args.seed,
+                   'encoder_mode': 'trained from raw data and JSON',
+                   'encoder_epochs': len(snapshots),
+                   'encoder_optimizer_steps': sum(row['optimizer_batches'] for row in encoder_trace),
                    'description_file': description_path.name,
                    'description_sha256': hashlib.sha256(description_bytes).hexdigest(),
                    **scores, 'consensus_weight': model.consensus_weight_, 'gate': model.gate_}

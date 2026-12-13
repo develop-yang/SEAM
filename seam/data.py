@@ -16,9 +16,9 @@ DERMATOLOGY_FEATURES = (
     "parakeratosis", "clubbing-rete-ridges", "elongation-rete-ridges",
     "thinning-suprapapillary-epidermis", "spongiform-pustule", "munro-microabcess",
     "focal-hypergranulosis", "disappearance-granular-layer", "vacuolisation-basal-layer",
-    "spongiosis", "saw-tooth-rete-ridges", "band-like-infiltrate",
-    "perifollicular-parakeratosis", "follicular-horn-plug",
-    "inflammatory-monoluclear-infiltrate", "age",
+    "spongiosis", "saw-tooth-rete-ridges", "follicular-horn-plug",
+    "perifollicular-parakeratosis", "inflammatory-monoluclear-infiltrate",
+    "band-like-infiltrate", "age",
 )
 
 

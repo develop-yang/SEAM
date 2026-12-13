@@ -4,7 +4,7 @@ import numpy as np
 
 
 def normalize_rows(array: np.ndarray) -> np.ndarray:
-    """L2-normalize the final axis with the framework's float32 convention."""
+
     array = np.asarray(array, dtype=np.float32)
     return array / np.maximum(np.linalg.norm(array, axis=-1, keepdims=True), 1e-8)
 

@@ -21,7 +21,7 @@ def _compute_anchor_req(adj_matrix, n_clusters):
         if n_clusters < len(eigenvalues):
             mean_first_k = np.mean(eigenvalues[:n_clusters])
             return (eigenvalues[n_clusters] - mean_first_k) / (mean_first_k + 1e-06)
-    except:
+    except Exception:
         pass
     return 0.0
 
@@ -65,7 +65,7 @@ def _select_anchor_threshold(sim_matrix, n_clusters):
     return candidates[0][0]
 
 def _select_anchors(embeddings, n_anchors, seed=42):
-    """D-squared sampling with incremental nearest-anchor distances."""
+
     rng = np.random.RandomState(seed)
     embeddings = np.asarray(embeddings, dtype=np.float32)
     n = len(embeddings)
@@ -103,7 +103,7 @@ def _select_anchors(embeddings, n_anchors, seed=42):
     return indices
 
 def _anchor_spectral_clustering(semantic_emb, anchor_indices, anchor_sim, n_clusters, threshold, seed=42):
-    """Gaussian sample-to-anchor projection followed by SVD and KMeans."""
+
     n, m = (len(semantic_emb), len(anchor_indices))
     anchor_emb = semantic_emb[anchor_indices]
     dists = cdist(semantic_emb, anchor_emb)
@@ -120,7 +120,7 @@ def _anchor_spectral_clustering(semantic_emb, anchor_indices, anchor_sim, n_clus
         U, S, _ = svds(Z.astype(np.float64), k=k)
         idx = np.argsort(S)[::-1]
         U, S = (U[:, idx], S[idx])
-    except:
+    except Exception:
         U, S, _ = np.linalg.svd(Z, full_matrices=False)
         U, S = (U[:, :n_clusters + 1], S[:n_clusters + 1])
     emb = U * S
@@ -139,7 +139,7 @@ def _resolve_budget(requested, n, n_clusters):
         raise ValueError("n_anchors should be a positive integer or 'sqrt_n'")
     if nominal < 1:
         raise ValueError("n_anchors should be positive")
-    # The SVD retains K+1 components; its width needs at least K+2 anchors.
+
     return min(n - 1, max(n_clusters + 2, nominal))
 
 
@@ -178,6 +178,7 @@ def _validate_inputs(embedding, affinity, n_clusters):
 
 class SEAMA(SEAM):
 
+
     def __init__(self, n_clusters, *, n_anchors=30, random_state=42, steps=30,
                  learning_rate=1e-3, device="cpu"):
         super().__init__(n_clusters, random_state=random_state, steps=steps,
@@ -185,6 +186,7 @@ class SEAMA(SEAM):
         self.n_anchors = n_anchors
 
     def _apply_anchor_readout(self, embedding, affinity):
+        self._validate_parameters()
         z, matrix = _validate_inputs(embedding, affinity, self.n_clusters)
         actual = _resolve_budget(self.n_anchors, len(z), self.n_clusters)
         if not 0 <= self.random_state < 2**32:
@@ -205,7 +207,7 @@ class SEAMA(SEAM):
                 self.random_state,
             )
         finally:
-            # Preserve the caller's RNG state; the readout uses the supplied seed.
+
             np.random.set_state(state)
         self.embedding_ = z
         self.affinity_ = matrix
@@ -218,15 +220,17 @@ class SEAMA(SEAM):
         return self
 
     def fit(self, inputs):
+        from .inputs import SemanticInputs
+
+        self._validate_parameters()
+        if not isinstance(inputs, SemanticInputs):
+            raise TypeError('inputs should be a SemanticInputs instance')
         inputs.validate()
         _resolve_budget(self.n_anchors, len(inputs.semantic), self.n_clusters)
-        super().fit(inputs)
-        self.full_labels_ = self.labels_.copy()
+        self._fit_metric(inputs)
         return self._apply_anchor_readout(self.embedding_, self.affinity_)
 
     def fit_from_affinity(self, embedding, affinity):
-        if hasattr(self, "full_labels_"):
-            del self.full_labels_
         return self._apply_anchor_readout(embedding, affinity)
 
     def fit_predict_from_affinity(self, embedding, affinity):

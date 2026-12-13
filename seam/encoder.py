@@ -14,7 +14,7 @@ DEFAULT_MODEL_REVISION = "e8c3b32edf5434bc2275fc9bab85f82640a19130"
 
 
 def split_perspectives(text: str) -> dict[str, str]:
-    """Split a value description into the four semantic sections."""
+
     text = str(text)
     matches = list(_TAG.finditer(text))
     sections = {name: "" for name in PERSPECTIVES}
@@ -122,8 +122,7 @@ def build_value_cache(model, features_for_sec, feature_names, descriptions: dict
             show_progress_bar=False,
         ), dtype=np.float32)
 
-    # Preserve the frozen pathway's separate per-view calls and raw full text.
-    # Missing perspectives are masked after encoding their tagged empty text.
+
     perspective = np.stack([
         encode([f"[{name}] {section[name]}" for section in sections])
         for name in PERSPECTIVES
@@ -136,7 +135,7 @@ def build_value_cache(model, features_for_sec, feature_names, descriptions: dict
 
 
 def encode_value_views(model, texts: list[str], pair_valid: np.ndarray) -> np.ndarray:
-    """Encode valid tagged descriptions into ``(values, 4, dimension)``."""
+
     valid_ids = np.flatnonzero(pair_valid.reshape(-1))
     if not len(valid_ids):
         raise ValueError("At least one valid description section is required")
@@ -154,7 +153,7 @@ def encode_value_views(model, texts: list[str], pair_valid: np.ndarray) -> np.nd
 
 def initial_auxiliary(value_views: np.ndarray, index_matrix: np.ndarray,
                       pair_valid: np.ndarray) -> tuple[np.ndarray, dict]:
-    """Compute initial auxiliary vectors and fixed standardization statistics."""
+
     indices = np.asarray(index_matrix, dtype=np.int64)
     chosen = np.asarray(value_views, dtype=np.float32)[indices]
     mask = np.asarray(pair_valid, dtype=bool)[indices]
@@ -180,7 +179,7 @@ def initial_auxiliary(value_views: np.ndarray, index_matrix: np.ndarray,
 
 def frozen_aggregate(value_views: np.ndarray, index_matrix: np.ndarray,
                      pair_valid: np.ndarray, stats: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Aggregate trained value vectors using statistics frozen at initialization."""
+
     indices = np.asarray(index_matrix, dtype=np.int64)
     chosen = np.asarray(value_views, dtype=np.float32)[indices]
     mask = np.asarray(pair_valid, dtype=bool)[indices]

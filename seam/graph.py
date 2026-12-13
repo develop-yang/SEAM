@@ -256,12 +256,8 @@ def _check_affinity(affinity, n_clusters):
 
 
 def statistical_embedding(features):
-    """Encode the SEC-ready feature symbols by the original one-hot rule.
 
-    Numerical bins or ranges should be prepared before this function, using the
-    same field definitions as their value descriptions. Raw numerical scales
-    are not silently discretized here.
-    """
+
     array = np.asarray(features)
     if array.ndim != 2 or len(array) < 2 or array.shape[1] < 1:
         raise ValueError("features must be a nonempty two-dimensional feature matrix")
